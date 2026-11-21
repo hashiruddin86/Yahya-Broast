@@ -5,14 +5,14 @@ const crypto = require("crypto");
 const tls = require("tls");
 
 const PORT = process.env.PORT || 3000;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "Yahya@Broast#2026";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "process.env.ADMIN_PASSWORD";
 const DATA = path.join(__dirname, "data");
 const PUBLIC = path.join(__dirname, "public");
 
 // Email settings (Gmail). Messages and orders are sent to OWNER_EMAIL.
-const OWNER_EMAIL = process.env.OWNER_EMAIL || "hashiruddin86@gmail.com";
-const SMTP_USER = process.env.SMTP_USER || OWNER_EMAIL;
-const SMTP_PASS = process.env.SMTP_PASS || "gmqvzctywbsyghsx"; 
+const OWNER_EMAIL = process.env.OWNER_EMAIL || "process.env.OWNER_EMAIL";
+const SMTP_USER = process.env.SMTP_USER || "process.env.SMTP_USER";
+const SMTP_PASS = process.env.SMTP_PASS || "process.env.SMTP_PASS"; 
 const SMTP_HOST = process.env.SMTP_HOST || "smtp.gmail.com";
 
 const TYPES = {
