@@ -1,19 +1,21 @@
-const http = require("http");
+require('dotenv').config()
+const http 
+= require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const tls = require("tls");
 
 const PORT = process.env.PORT || 3000;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "process.env.ADMIN_PASSWORD";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ;
 const DATA = path.join(__dirname, "data");
 const PUBLIC = path.join(__dirname, "public");
 
 // Email settings (Gmail). Messages and orders are sent to OWNER_EMAIL.
-const OWNER_EMAIL = process.env.OWNER_EMAIL || "process.env.OWNER_EMAIL";
-const SMTP_USER = process.env.SMTP_USER || "process.env.SMTP_USER";
-const SMTP_PASS = process.env.SMTP_PASS || "process.env.SMTP_PASS"; 
-const SMTP_HOST = process.env.SMTP_HOST || "smtp.gmail.com";
+const OWNER_EMAIL = process.env.OWNER_EMAIL ;
+const SMTP_USER = process.env.SMTP_USER ;
+const SMTP_PASS = process.env.SMTP_PASS ; 
+const SMTP_HOST = process.env.SMTP_HOST ;
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",

@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": 1,
+    "createdAt": "2026-11-21T21:38:50.577Z",
+    "name": "Hashir Uddin",
+    "phone": "03422420845",
+    "address": "america",
+    "notes": "all",
+    "items": [
+      {
+        "id": "rccj",
+        "name": "Chicken Chatni Roll (Jumbo)",
+        "price": 280,
+        "qty": 1
+      },
+      {
+        "id": "rcmj",
+        "name": "Chicken Mayo Roll (Jumbo)",
+        "price": 300,
+        "qty": 1
+      }
+    ],
+    "total": 580,
+    "status": "preparing"
+  },
+  {
+    "id": 2,
+    "createdAt": "2026-11-21T21:43:19.204Z",
+    "name": "Hashir Uddin",
+    "phone": "03422420845",
+    "address": "america",
+    "notes": "bye",
+    "items": [
+      {
+        "id": "deal2",
+        "name": "Deal #2",
+        "price": 1700,
+        "qty": 1
+      }
+    ],
+    "total": 1700,
+    "status": "new"
+  },
+  {
+    "id": 3,
+    "createdAt": "2026-11-21T21:49:42.443Z",
+    "name": "Hashir Uddin",
+    "phone": "03422420845",
+    "address": "hi and bye to all",
+    "notes": "",
+    "items": [
+      {
+        "id": "deal3",
+        "name": "Deal #3",
+        "price": 1900,
+        "qty": 1
+      }
+    ],
+    "total": 1900,
+    "status": "new"
+  }
+]
