@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin | Yahya Broast</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 60px; }
+  .login { max-width: 380px; margin: 12vh auto; }
+  .login img { margin: 0 auto 14px; border-radius: 50%; }
+  .login h1 { text-align: center; color: var(--gold); margin-bottom: 16px; }
+  .tabs { display: flex; gap: 8px; margin: 18px 0; flex-wrap: wrap; }
+  .tabs button { font: 600 1rem var(--body); cursor: pointer; background: none; color: var(--text); border: 1.5px solid var(--gold-deep); border-radius: 999px; padding: 7px 18px; }
+  .tabs button.on { background: var(--gold); color: var(--ink); }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .order { margin-bottom: 14px; }
+  .order header { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .order h3 { font-size: 1.5rem; color: var(--gold); }
+  .tag { font-size: .8rem; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: var(--line); }
+  .tag.new { background: var(--gold); color: var(--ink); }
+  .tag.preparing { background: #fff; color: var(--ink); }
+  .tag.delivered { background: #2f7d3b; color: #fff; }
+  .tag.cancelled { background: #555; color: #ddd; }
+  .order ul { margin: 10px 0; padding-left: 18px; }
+  .order .meta { color: var(--muted); margin: 2px 0; }
+  select { font: 1rem var(--body); background: #0b0906; color: var(--text); border: 1.5px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  .prow { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .prow input { width: 110px; margin: 0; }
+  .prow .save { padding: 6px 14px; }
+  .pcat { color: var(--gold); font-size: 1.4rem; margin: 22px 0 4px; }
+  .link { background: none; border: 0; color: var(--gold); text-decoration: underline; cursor: pointer; font: 1rem var(--body); }
+</style>
+</head>
+<body>
+<div class="wrap" id="loginView">
+  <form class="card login" id="loginForm">
+    <img src="/logo.png" alt="" width="84" height="84">
+    <h1>Admin</h1>
+    <label>Password<input type="password" id="pw" autocomplete="current-password" required></label>
+    <p class="msg err" id="loginMsg" role="status"></p>
+    <button class="btn btn-gold" type="submit" style="width:100%">Log in</button>
+  </form>
+</div>
+
+<div class="wrap" id="appView" hidden>
+  <div class="bar">
+    <h1 style="color:var(--gold);font-size:2rem">Yahya Broast Admin</h1>
+    <button class="link" id="logout" type="button">Log out</button>
+  </div>
+  <div class="tabs" id="tabs">
+    <button type="button" data-tab="orders" class="on">Orders</button>
+    <button type="button" data-tab="messages">Messages</button>
+    <button type="button" data-tab="prices">Prices</button>
+  </div>
+  <p class="msg" id="appMsg" role="status"></p>
+  <div id="panel"></div>
+</div>
+<script src="/admin.js"></script>
+</body>
+</html>

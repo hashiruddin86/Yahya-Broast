@@ -1,0 +1,72 @@
+[
+  {
+    "id": "deal1",
+    "name": "Deal #1",
+    "price": 2000,
+    "items": [
+      "1 Zinger Burger",
+      "1 Leg Tikka",
+      "1 Leg Broast",
+      "1 Club Sandwich",
+      "1 Seekh Kabab",
+      "1 Chicken Boti Plate",
+      "2 Paratha",
+      "2 Chapati"
+    ]
+  },
+  {
+    "id": "deal2",
+    "name": "Deal #2",
+    "price": 1700,
+    "items": [
+      "2 Zinger Burger",
+      "1 Chicken Burger",
+      "1 Beef Burger",
+      "1 Club Sandwich",
+      "1 Leg Broast"
+    ]
+  },
+  {
+    "id": "deal3",
+    "name": "Deal #3",
+    "price": 1900,
+    "items": [
+      "2 Leg Tikka",
+      "1 Turkish Kabab",
+      "1 Malai Boti Roll",
+      "1 Seekh Kabab",
+      "3 Paratha",
+      "4 Chapati"
+    ]
+  },
+  {
+    "id": "deal4",
+    "name": "Deal #4",
+    "price": 1050,
+    "items": [
+      "1 Zinger Burger",
+      "1 Broast Leg",
+      "1 Chicken Roll",
+      "1 Zinger Roll"
+    ]
+  },
+  {
+    "id": "deal5",
+    "name": "Deal #5",
+    "price": 650,
+    "items": [
+      "1 Zinger Burger",
+      "1 Chicken Burger",
+      "1 Chicken Roll"
+    ]
+  },
+  {
+    "id": "deal6",
+    "name": "Deal #6",
+    "price": 500,
+    "items": [
+      "1 Chicken Burger",
+      "1 Seekh Kabab Roll"
+    ]
+  }
+]

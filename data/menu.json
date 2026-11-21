@@ -1,0 +1,514 @@
+[
+  {
+    "id": "rolls",
+    "name": "Roll Paratha",
+    "items": [
+      {
+        "id": "rcc",
+        "name": "Chicken Chatni Roll",
+        "sizes": [
+          {
+            "id": "rccr",
+            "label": "Regular",
+            "price": 150
+          },
+          {
+            "id": "rccj",
+            "label": "Jumbo",
+            "price": 280
+          }
+        ]
+      },
+      {
+        "id": "rcm",
+        "name": "Chicken Mayo Roll",
+        "sizes": [
+          {
+            "id": "rcmr",
+            "label": "Regular",
+            "price": 170
+          },
+          {
+            "id": "rcmj",
+            "label": "Jumbo",
+            "price": 300
+          }
+        ]
+      },
+      {
+        "id": "rsc",
+        "name": "Seekh Kabab Chatni Roll",
+        "sizes": [
+          {
+            "id": "rscr",
+            "label": "Regular",
+            "price": 150
+          },
+          {
+            "id": "rscj",
+            "label": "Jumbo",
+            "price": 280
+          }
+        ]
+      },
+      {
+        "id": "rsm",
+        "name": "Seekh Kabab Mayo Roll",
+        "sizes": [
+          {
+            "id": "rsmr",
+            "label": "Regular",
+            "price": 170
+          },
+          {
+            "id": "rsmj",
+            "label": "Jumbo",
+            "price": 200
+          }
+        ]
+      },
+      {
+        "id": "rbb",
+        "name": "Beef Behari Roll",
+        "sizes": [
+          {
+            "id": "rbbr",
+            "label": "Regular",
+            "price": 200
+          },
+          {
+            "id": "rbbj",
+            "label": "Jumbo",
+            "price": 300
+          }
+        ]
+      },
+      {
+        "id": "rbm",
+        "name": "Beef Mayo Roll",
+        "sizes": [
+          {
+            "id": "rbmr",
+            "label": "Regular",
+            "price": 220
+          },
+          {
+            "id": "rbmj",
+            "label": "Jumbo",
+            "price": 300
+          }
+        ]
+      },
+      {
+        "id": "rcz",
+        "name": "Crispy Zinger Roll",
+        "sizes": [
+          {
+            "id": "rczr",
+            "label": "Regular",
+            "price": 200
+          },
+          {
+            "id": "rczj",
+            "label": "Jumbo",
+            "price": 300
+          }
+        ]
+      },
+      {
+        "id": "rmb",
+        "name": "Malai Boti Roll",
+        "sizes": [
+          {
+            "id": "rmbr",
+            "label": "Regular",
+            "price": 170
+          },
+          {
+            "id": "rmbj",
+            "label": "Jumbo",
+            "price": 300
+          }
+        ]
+      },
+      {
+        "id": "rmj",
+        "name": "Malai Jumbo Roll",
+        "sizes": [
+          {
+            "id": "rmjj",
+            "label": "Jumbo",
+            "price": 300
+          }
+        ]
+      },
+      {
+        "id": "rsh",
+        "name": "Shapater Roll",
+        "sizes": [
+          {
+            "id": "rshj",
+            "label": "Jumbo",
+            "price": 400
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "burgers",
+    "name": "Crispy Burger",
+    "items": [
+      {
+        "id": "bz",
+        "name": "Zinger Burger",
+        "price": 350
+      },
+      {
+        "id": "bzc",
+        "name": "Zinger Cheese Burger",
+        "price": 400
+      },
+      {
+        "id": "bc",
+        "name": "Chicken Burger",
+        "price": 250
+      },
+      {
+        "id": "bcc",
+        "name": "Chicken Cheese Burger",
+        "price": 300
+      },
+      {
+        "id": "bb",
+        "name": "Beef Burger",
+        "price": 250
+      },
+      {
+        "id": "bbc",
+        "name": "Beef Cheese Burger",
+        "price": 300
+      }
+    ]
+  },
+  {
+    "id": "tikka",
+    "name": "BBQ Tikka",
+    "items": [
+      {
+        "id": "tc",
+        "name": "BBQ Tikka Chest",
+        "price": 380
+      },
+      {
+        "id": "tl",
+        "name": "BBQ Tikka Leg",
+        "price": 350
+      },
+      {
+        "id": "tbc",
+        "name": "Behari Tikka Chest",
+        "price": 400
+      },
+      {
+        "id": "tbl",
+        "name": "Behari Tikka Leg",
+        "price": 370
+      },
+      {
+        "id": "tmc",
+        "name": "Malai Tikka Chest",
+        "price": 400
+      }
+    ]
+  },
+  {
+    "id": "zinger",
+    "name": "Crispy Zinger",
+    "items": [
+      {
+        "id": "zc",
+        "name": "Crispy Zinger",
+        "price": 350
+      },
+      {
+        "id": "zj",
+        "name": "Jumbo Zinger (Double Petty)",
+        "price": 600
+      }
+    ]
+  },
+  {
+    "id": "broast",
+    "name": "Crispy Broast",
+    "items": [
+      {
+        "id": "brc",
+        "name": "Crispy Chest Broast Qtr",
+        "price": 450
+      },
+      {
+        "id": "brl",
+        "name": "Crispy Leg Broast Qtr",
+        "price": 420
+      },
+      {
+        "id": "bmc",
+        "name": "Chest Masala Broast Qtr",
+        "price": 450
+      },
+      {
+        "id": "bml",
+        "name": "Leg Masala Broast Qtr",
+        "price": 420
+      }
+    ]
+  },
+  {
+    "id": "sandwich",
+    "name": "Sandwich",
+    "items": [
+      {
+        "id": "sc",
+        "name": "Chicken Sandwich",
+        "price": 300
+      },
+      {
+        "id": "scl",
+        "name": "Club Sandwich",
+        "price": 350
+      },
+      {
+        "id": "sb",
+        "name": "BBQ Sandwich",
+        "price": 350
+      },
+      {
+        "id": "sbc",
+        "name": "BBQ Club Sandwich",
+        "price": 400
+      },
+      {
+        "id": "sm",
+        "name": "Malai Boti Sandwich",
+        "price": 550
+      },
+      {
+        "id": "smc",
+        "name": "Malai Boti Club Sandwich",
+        "price": 400
+      },
+      {
+        "id": "sr",
+        "name": "Crispy Sandwich",
+        "price": 350
+      },
+      {
+        "id": "src",
+        "name": "Crispy Club Sandwich",
+        "price": 400
+      }
+    ]
+  },
+  {
+    "id": "kabab",
+    "name": "BBQ Kabab",
+    "items": [
+      {
+        "id": "kcb",
+        "name": "Chicken Boti",
+        "sizes": [
+          {
+            "id": "kcbr",
+            "label": "Regular",
+            "price": 200
+          },
+          {
+            "id": "kcbj",
+            "label": "Jumbo",
+            "price": 380
+          }
+        ]
+      },
+      {
+        "id": "kcbb",
+        "name": "Chicken Behari Boti",
+        "sizes": [
+          {
+            "id": "kcbbr",
+            "label": "Regular",
+            "price": 200
+          },
+          {
+            "id": "kcbbj",
+            "label": "Jumbo",
+            "price": 400
+          }
+        ]
+      },
+      {
+        "id": "kbb",
+        "name": "Beef Behari Boti",
+        "sizes": [
+          {
+            "id": "kbbr",
+            "label": "Regular",
+            "price": 200
+          },
+          {
+            "id": "kbbj",
+            "label": "Jumbo",
+            "price": 400
+          }
+        ]
+      },
+      {
+        "id": "kcm",
+        "name": "Chicken Malai Boti",
+        "sizes": [
+          {
+            "id": "kcmr",
+            "label": "Regular",
+            "price": 200
+          },
+          {
+            "id": "kcmj",
+            "label": "Jumbo",
+            "price": 400
+          }
+        ]
+      },
+      {
+        "id": "krk",
+        "name": "Reshmi Kabab",
+        "sizes": [
+          {
+            "id": "krkr",
+            "label": "Regular",
+            "price": 200
+          },
+          {
+            "id": "krkj",
+            "label": "Jumbo",
+            "price": 380
+          }
+        ]
+      },
+      {
+        "id": "kck",
+        "name": "Chandan Kabab",
+        "sizes": [
+          {
+            "id": "kckr",
+            "label": "Regular",
+            "price": 200
+          },
+          {
+            "id": "kckj",
+            "label": "Jumbo",
+            "price": 380
+          }
+        ]
+      },
+      {
+        "id": "kgk",
+        "name": "Gola Kabab",
+        "sizes": [
+          {
+            "id": "kgkr",
+            "label": "Regular",
+            "price": 200
+          },
+          {
+            "id": "kgkj",
+            "label": "Jumbo",
+            "price": 400
+          }
+        ]
+      },
+      {
+        "id": "ksk",
+        "name": "Seekh Kabab",
+        "sizes": [
+          {
+            "id": "kskr",
+            "label": "Regular",
+            "price": 200
+          },
+          {
+            "id": "kskj",
+            "label": "Jumbo",
+            "price": 380
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fries",
+    "name": "Crispy Fries",
+    "items": [
+      {
+        "id": "fp",
+        "name": "Plain Fries",
+        "price": 100
+      },
+      {
+        "id": "fm",
+        "name": "Masala Fries",
+        "price": 100
+      },
+      {
+        "id": "fg",
+        "name": "Mayo Garlic Fries",
+        "price": 150
+      },
+      {
+        "id": "fz",
+        "name": "Crispy Zinger Fries",
+        "price": 300
+      }
+    ]
+  },
+  {
+    "id": "extras",
+    "name": "Extras & Drinks",
+    "items": [
+      {
+        "id": "ep",
+        "name": "Puri Paratha Regular",
+        "price": 60
+      },
+      {
+        "id": "epl",
+        "name": "Puri Paratha Large",
+        "price": 100
+      },
+      {
+        "id": "eb",
+        "name": "Extra Bun",
+        "price": 30
+      },
+      {
+        "id": "ec",
+        "name": "Extra Cheese Slice",
+        "price": 50
+      },
+      {
+        "id": "d345",
+        "name": "Soft Drink 345ml",
+        "price": 90
+      },
+      {
+        "id": "d500",
+        "name": "Soft Drink 500ml",
+        "price": 130
+      },
+      {
+        "id": "d15",
+        "name": "Soft Drink 1.5 Ltr",
+        "price": 170
+      }
+    ]
+  }
+]

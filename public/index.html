@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yahya Broast &amp; Bar B.Q | Online Home Delivery &amp; Takeaway</title>
+<meta name="description" content="Crispy broast, zinger burgers, BBQ tikka, kabab and roll paratha. Order online for home delivery or takeaway. Call 0332-7400090.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Yahya Broast home">
+    <img src="/logo.png" alt="" width="46" height="46">
+    <span>Yahya Broast</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#deals">Family Deals</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="cart-btn" id="openCart" type="button" aria-label="Open cart">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6"/></svg>
+    <b id="cartCount">0</b>
+  </button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-tag">Online Home Delivery &amp; Takeaway</p>
+      <h1>Yahya Broast<br>&amp; Bar B.Q</h1>
+      <p class="hero-sub">Crispy broast, zinger burgers, BBQ tikka and fresh kabab. Order here and we call you to confirm.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#menu">Order from menu</a>
+        <a class="btn btn-line" href="#deals">See family deals</a>
+      </div>
+      <p class="hero-loc">Main Moinabad, Nadeem Hotel &nbsp;|&nbsp; Delivery: <a data-tel href="tel:+923327400090" data-info="phone">0332-7400090</a></p>
+    </div>
+    <div class="hero-art">
+      <img class="hero-logo" src="/logo.png" alt="Yahya Broast and Bar B.Q logo" width="320" height="320">
+    </div>
+  </section>
+
+  <section id="deals" class="block">
+    <h2 class="slab">Family Deals</h2>
+    <div class="deals" id="dealsGrid"></div>
+  </section>
+
+  <section id="menu" class="block">
+    <h2 class="slab">Our Menu</h2>
+    <nav class="chips" id="chips" aria-label="Menu categories"></nav>
+    <div id="menuList"></div>
+  </section>
+
+  <section id="contact" class="block contact">
+    <div>
+      <h2 class="slab">Contact Us</h2>
+      <ul class="facts">
+        <li><span>Delivery</span><a data-tel href="tel:+923327400090" data-info="phone">0332-7400090</a></li>
+        <li><span>Location</span><b data-info="address">Main Moinabad, Nadeem Hotel</b></li>
+      </ul>
+      <p class="muted">Have a question, a big order or feedback? Send us a message and we will get back to you.</p>
+    </div>
+    <form id="contactForm" class="card form" novalidate>
+      <label>Your name<input name="name" maxlength="60" required autocomplete="name"></label>
+      <label>Phone or email<input name="contact" maxlength="80" required autocomplete="tel"></label>
+      <label>Message<textarea name="message" rows="4" maxlength="1000" required></textarea></label>
+      <p class="msg" id="contactMsg" role="status"></p>
+      <button class="btn btn-gold" type="submit">Send message</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <img src="/logo.png" alt="" width="54" height="54">
+  <p><b>Yahya Broast &amp; Bar B.Q</b><br>Main Moinabad, Nadeem Hotel &middot; <a data-tel href="tel:+923327400090" data-info="phone">0332-7400090</a></p>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your cart" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Your cart</h2>
+    <button type="button" id="closeCart" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <form class="drawer-foot" id="orderForm" novalidate>
+    <p class="total">Total <b id="cartTotal">Rs 0</b></p>
+    <label>Name<input name="name" maxlength="60" required autocomplete="name"></label>
+    <label>Phone<input name="phone" type="tel" maxlength="20" required autocomplete="tel" placeholder="03XX-XXXXXXX"></label>
+    <label>Delivery address<textarea name="address" rows="2" maxlength="200" required autocomplete="street-address"></textarea></label>
+    <label>Notes (optional)<input name="notes" maxlength="300"></label>
+    <p class="msg" id="orderMsg" role="status"></p>
+    <button class="btn btn-gold" type="submit" id="placeBtn">Place order</button>
+  </form>
+  <div class="done" id="done" hidden>
+    <img src="/logo.png" alt="" width="90" height="90">
+    <h3>Order received</h3>
+    <p id="doneText"></p>
+    <button class="btn btn-gold" type="button" id="doneBtn">Back to menu</button>
+  </div>
+</aside>
+
+<script src="/app.js"></script>
+</body>
+</html>
