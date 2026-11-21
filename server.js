@@ -8,8 +8,9 @@ const tls = require("tls");
 
 const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ;
-const DATA = process.env.VERCEL ? '/tmp' : path.join(__dirname, "data");
+const DATA = path.join(__dirname, "data");
 const PUBLIC = path.join(__dirname, "public");
+const ORDERS_FILE = process.env.VERCEL ? '/tmp/orders.json' : path.join(DATA, 'orders.json');
 
 // Email settings (Gmail). Messages and orders are sent to OWNER_EMAIL.
 const OWNER_EMAIL = process.env.OWNER_EMAIL ;
@@ -31,7 +32,7 @@ const TYPES = {
 const STATUSES = ["new", "preparing", "delivered", "cancelled"];
 
 function readJson(name) {
-  const file = path.join(DATA, name);
+  const file = (name === 'orders.json' && process.env.VERCEL) ? path.join('/tmp', name) : path.join(DATA, name);
   if (!fs.existsSync(file)) {
     return [];
   }
@@ -39,7 +40,7 @@ function readJson(name) {
 }
 
 function writeJson(name, value) {
-  const file = path.join(DATA, name);
+const file = (name === 'orders.json' && process.env.VERCEL) ? path.join('/tmp', name) : path.join(DATA, name);
   const temp = file + ".tmp";
   fs.writeFileSync(temp, JSON.stringify(value, null, 2));
   fs.renameSync(temp, file);
