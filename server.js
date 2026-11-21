@@ -8,7 +8,7 @@ const tls = require("tls");
 
 const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ;
-const DATA = path.join(__dirname, "data");
+const DATA = process.env.VERCEL ? '/tmp' : path.join(__dirname, "data");
 const PUBLIC = path.join(__dirname, "public");
 
 // Email settings (Gmail). Messages and orders are sent to OWNER_EMAIL.
