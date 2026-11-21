@@ -41,6 +41,7 @@ function readJson(name) {
 
 function writeJson(name, value) {
   const temp = file + ".tmp";
+  const file = (name === 'orders.json' && process.env.VERCEL) ? path.join('/tmp', name) : path.join(DATA, name);
   fs.writeFileSync(temp, JSON.stringify(value, null, 2));
   fs.renameSync(temp, file);
 }
