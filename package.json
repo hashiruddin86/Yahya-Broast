@@ -1,5 +1,13 @@
 {
+  "name": "HASHIR-YAHYA" ,
+  "version": "1.0.0" ,
+  "main": "server.js" ,
+  "scripts": {
+    "start": "node server.js"
+  },
   "dependencies": {
-    "dotenv": "^18.0.10"
+    "dotenv" : "^16.4.5" ,
+    "nodemailer" : "6.9.14"
   }
+
 }
