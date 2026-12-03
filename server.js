@@ -4,7 +4,6 @@ const fs = require("fs");
 const nodemailer = require('nodemailer');
 const path = require("path");
 const crypto = require("crypto");
-const tls = require("tls");
 const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 const DATA = path.join(__dirname, "data");
@@ -17,8 +16,13 @@ const SMTP_PASS = process.env.SMTP_PASS || process.env.EMAIL_PASS;
 const SMTP_HOST = process.env.SMTP_HOST || "smtp.gmail.com";
 
 const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: { user: SMTP_USER, pass: SMTP_PASS }
+  host: SMTP_HOST,
+  port: 465,
+  secure: true,
+  auth: { user: SMTP_USER, pass: String(SMTP_PASS || "").replace(/\s+/g, "") },
+  connectionTimeout: 10000,
+  greetingTimeout: 10000,
+  socketTimeout: 15000
 });
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon" };
@@ -53,39 +57,25 @@ function readBody(req) {
   });
 }
 /* ---------- Email ---------- */
-function b64(text) { return Buffer.from(text, "utf8").toString("base64"); }
-function sendMail(subject, text, replyTo) {
-  return new Promise(function (resolve) {
-    if (!SMTP_PASS || !SMTP_USER) { console.log("Email not sent (SMTP not set): " + subject); return resolve(false); }
-    console.log("Trying to send email to: " + OWNER_EMAIL + " Subject: " + subject);
-    let buffer = ""; let waiting = null; let done = false;
-    const socket = tls.connect(465, SMTP_HOST, { servername: SMTP_HOST });
-    socket.setTimeout(15000);
-    function finish(ok) { if (done) { return; } done = true; socket.destroy(); resolve(ok); }
-    function expect(code) { return new Promise(function (ok, fail) { waiting = { code: code, ok: ok, fail: fail }; check(); }); }
-    function check() {
-      if (!waiting) { return; }
-      const lines = buffer.split("\r\n");
-      for (let i = 0; i < lines.length - 1; i++) {
-        if (/^\d{3} /.test(lines[i])) { const line = lines[i]; buffer = lines.slice(i + 1).join("\r\n"); const w = waiting; waiting = null; if (line.indexOf(w.code) === 0) { w.ok(line); } else { w.fail(new Error(line)); } return; }
-      }
-    }
-    socket.on("data", function (chunk) { buffer += chunk.toString("utf8"); check(); });
-    socket.on("error", function (error) { console.log("Email error: " + error.message); finish(false); });
-    socket.on("timeout", function () { console.log("Email error: timeout"); finish(false); });
-    function cmd(line, code) { socket.write(line + "\r\n"); return expect(code); }
-    (async function () {
-      try {
-        await expect("220"); await cmd("EHLO yahyabroast.local", "250"); await cmd("AUTH LOGIN", "334"); await cmd(b64(SMTP_USER), "334"); await cmd(b64(SMTP_PASS), "235"); await cmd("MAIL FROM:<" + SMTP_USER + ">", "250"); await cmd("RCPT TO:<" + OWNER_EMAIL + ">", "250"); await cmd("DATA", "354");
-        const headers = ["From: Yahya Broast Website <" + SMTP_USER + ">", "To: " + OWNER_EMAIL, "Subject: =?UTF-8?B?" + b64(subject) + "?=", "MIME-Version: 1.0", "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: base64"];
-        if (replyTo && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(replyTo)) { headers.push("Reply-To: " + replyTo); }
-        const body = b64(text).replace(/(.{76})/g, "$1\r\n");
-        await cmd(headers.join("\r\n") + "\r\n\r\n" + body + "\r\n.", "250");
-        console.log("Email SENT successfully: " + subject);
-        socket.write("QUIT\r\n"); finish(true);
-      } catch (error) { console.log("Email error: " + error.message); finish(false); }
-    })();
-  });
+// IMPORTANT: Vercel pe function response bhejte hi band ho jata hai.
+// Isliye is function ko hamesha `await` karna hai, warna email nahi jati.
+async function sendMail(subject, text, replyTo) {
+  if (!SMTP_PASS || !SMTP_USER) { console.log("Email not sent (SMTP not set): " + subject); return false; }
+  try {
+    const mail = {
+      from: '"Yahya Broast Website" <' + SMTP_USER + '>',
+      to: OWNER_EMAIL,
+      subject: subject,
+      text: text
+    };
+    if (replyTo && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(replyTo)) { mail.replyTo = replyTo; }
+    const info = await transporter.sendMail(mail);
+    console.log("Email SENT successfully: " + subject + " (" + info.messageId + ")");
+    return true;
+  } catch (error) {
+    console.log("Email error: " + error.message);
+    return false;
+  }
 }
 /* ---------- Rate limiting ---------- */
 const hits = {};
@@ -125,12 +115,12 @@ async function handleApi(req, res, pathname) {
     if (tooMany(req, "order", 10, 10 * 60 * 1000)) { return send(res, 429, { error: "Too many orders. Please call us on the number above." }); }
     const body = await readBody(req); const result = createOrder(body); if (result.error) { return send(res, 400, { error: result.error }); }
     console.log("New Order Created #" + result.order.id);
-    sendMail("New order #" + result.order.id + " - Rs " + result.order.total, orderEmailText(result.order)); return send(res, 201, { id: result.order.id, total: result.order.total });
+    await sendMail("New order #" + result.order.id + " - Rs " + result.order.total, orderEmailText(result.order)); return send(res, 201, { id: result.order.id, total: result.order.total });
   }
   if (req.method === "POST" && pathname === "/api/contact") {
     if (tooMany(req, "contact", 5, 10 * 60 * 1000)) { return send(res, 429, { error: "Too many messages. Please try again later." }); }
     const body = await readBody(req); const result = createMessage(body); if (result.error) { return send(res, 400, { error: result.error }); }
-    const m = result.message; sendMail("Website message from " + m.name, "Name: " + m.name + "\nContact: " + m.contact + "\n\n" + m.message, m.contact); return send(res, 201, { ok: true });
+    const m = result.message; await sendMail("Website message from " + m.name, "Name: " + m.name + "\nContact: " + m.contact + "\n\n" + m.message, m.contact); return send(res, 201, { ok: true });
   }
   if (pathname.indexOf("/api/admin/") === 0) {
     if (tooMany(req, "admin", 60, 5 * 60 * 1000) || (!isAdmin(req) && tooMany(req, "adminfail", 8, 15 * 60 * 1000))) { return send(res, 429, { error: "Too many attempts. Wait a few minutes." }); }
