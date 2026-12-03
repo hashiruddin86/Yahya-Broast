@@ -135,7 +135,30 @@ async function handleApi(req, res, pathname) {
   console.log("API not found: " + req.method + " " + pathname); return send(res, 404, { error: "Not found." });
 }
 function serveFile(req, res, pathname) { let name = pathname === "/" ? "/index.html" : pathname; if (name === "/admin") { name = "/admin.html"; } const file = path.normalize(path.join(PUBLIC, name)); if (file.indexOf(PUBLIC + path.sep) !== 0) { res.writeHead(403); return res.end("Forbidden"); } fs.readFile(file, function (error, content) { if (error) { res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }); return res.end("Page not found"); } const type = TYPES[path.extname(file)] || "application/octet-stream"; res.writeHead(200, { "Content-Type": type }); res.end(content); }); }
-const server = http.createServer(async function (req, res) { try { let pathname = new URL(req.url, "http://localhost").pathname; if (pathname.length > 1) { pathname = pathname.replace(/\/+$/, "") || "/"; } if (pathname.indexOf("/api/") === 0) { await handleApi(req, res, pathname); } else if (req.method === "GET") { serveFile(req, res, pathname); } else { res.writeHead(405); res.end("Method not allowed"); } } catch (error) { if (!res.headersSent) { send(res, 400, { error: error.message || "Something went wrong." }); } } });
-server.on("error", function (error) { if (error.code === "EADDRINUSE") { console.log("ERROR: Port " + PORT + " is already used by another server (probably the OLD website)."); console.log("Close the old terminal window (or press Ctrl+C there) and run again."); } else { console.log("ERROR: " + error.message); } process.exit(1); });
-server.listen(PORT, function () { console.log("Yahya Broast website running at http://localhost:" + PORT); console.log("Admin page: http://localhost:" + PORT + "/admin"); if (!SMTP_PASS) { console.log("NOTE: Email is OFF. Set SMTP_PASS (Gmail App Password) to get messages on " + OWNER_EMAIL); } });
-module.exports = server;
+const server = http.createServer(async function (req, res) { try { let pathname = new URL(req.url, "http://localhost").pathname; 
+module.exports = async function handler(req, res) {
+  try {
+    let pathname = new URL(req.url, "http://localhost").pathname;
+
+    if (pathname.length > 1) {
+      pathname = pathname.replace(/\/+$/, "") || "/";
+    }
+
+    if (pathname.indexOf("/api/") === 0) {
+      await handleApi(req, res, pathname);
+    } else if (req.method === "GET") {
+      serveFile(req, res, pathname);
+    } else {
+      res.writeHead(405);
+      res.end("Method not allowed");
+    }
+  } catch (error) {
+    console.error(error);
+
+    if (!res.headersSent) {
+      send(res, 500, {
+        error: "Internal server error"
+      });
+    }
+  }
+};
